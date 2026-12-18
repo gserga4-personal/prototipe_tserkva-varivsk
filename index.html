@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Християнська громада у с. Варівськ — Проєкти та служіння 2027</title>
+  <style>
+    :root {
+      --bg: #f5f2eb;
+      --surface: #ffffff;
+      --surface-soft: #ede7dc;
+      --text: #1c221f;
+      --muted: #58615b;
+      --primary: #1b4b52;
+      --primary-dark: #103237;
+      --accent: #b87735;
+      --border: #ddd4c4;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(16, 32, 39, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(245, 242, 235, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 13px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { font-weight: 700; font-size: 1.02rem; color: var(--primary-dark); }
+    nav { display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.94rem; }
+    nav a { color: var(--text); font-weight: 500; }
+
+    .seg {
+      display: inline-flex;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+    }
+    .seg button {
+      border: 0;
+      background: transparent;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .seg button.active { background: var(--primary); color: #fff; }
+
+    .hero { max-width: 1200px; margin: 24px auto 0; padding: 0 20px; }
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      min-height: 430px;
+      display: flex;
+      align-items: flex-end;
+      color: #fff;
+      background: #132c30;
+      box-shadow: var(--shadow);
+    }
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.72;
+    }
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(16, 40, 45, 0.25) 0%, rgba(16, 40, 45, 0.86) 100%);
+    }
+    .hero-content { position: relative; z-index: 2; padding: 40px 36px; max-width: 820px; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+    }
+    h1 { margin: 0 0 12px; font-size: clamp(1.85rem, 4vw, 2.75rem); line-height: 1.16; }
+    .hero-content p { margin: 0 0 24px; color: rgba(255,255,255,0.93); font-size: 1.05rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      border: 0;
+      cursor: pointer;
+      font-size: 0.96rem;
+    }
+    .btn-primary { background: #ebb978; color: #1a211d; }
+    .btn-ghost {
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.32);
+    }
+
+    main { max-width: 1200px; margin: 0 auto; padding: 32px 20px 76px; }
+    section { margin-top: 56px; }
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    h2 { margin: 0; font-size: 1.65rem; color: var(--primary-dark); }
+    .sub { color: var(--muted); font-size: 0.95rem; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 16px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .kpi .num { font-size: 1.65rem; font-weight: 800; color: var(--primary-dark); }
+    .kpi .lbl { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-thumb {
+      width: 100%;
+      height: 195px;
+      object-fit: cover;
+      background: var(--surface-soft);
+      display: block;
+      cursor: pointer;
+    }
+    .card-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+      justify-content: space-between;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      background: #fdf3e6;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .card h3 { margin: 0 0 6px; font-size: 1.12rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.93rem; }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .price { font-weight: 800; font-size: 1.08rem; color: var(--primary-dark); }
+    .btns-row { display: flex; gap: 6px; }
+    .link-btn {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-block;
+    }
+    .link-btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .gallery-item {
+      margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      display: block;
+    }
+    .gallery-item figcaption {
+      padding: 9px 12px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+      gap: 16px;
+    }
+    .team-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 14px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .team-card img {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--surface-soft);
+      display: block;
+      margin: 0 auto 10px;
+    }
+    .team-name { font-weight: 700; font-size: 0.96rem; color: var(--primary-dark); }
+    .team-role { font-size: 0.84rem; color: var(--muted); margin-top: 2px; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .box h3 { margin-top: 0; color: var(--primary-dark); }
+    .box ul { margin: 0; padding-left: 20px; }
+    .box li { margin-bottom: 8px; }
+    .video-box {
+      width: 100%;
+      border-radius: 12px;
+      background: #0f1c1e;
+      display: block;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    dialog {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      max-width: 760px;
+      width: calc(100% - 32px);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.25);
+    }
+    dialog::backdrop { background: rgba(15, 23, 20, 0.6); }
+    .modal-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+    .close-btn {
+      border: 0;
+      background: var(--surface-soft);
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    .modal-img {
+      width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      background: var(--bg);
+      border-radius: 12px;
+      margin: 14px 0 0;
+      border: 1px solid var(--border);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">🏡 Варівськ · Служба 2027</div>
+      <nav>
+        <a href="#projects">Проєкти (14)</a>
+        <a href="#gallery">Фото й відео</a>
+        <a href="#team">Команда</a>
+        <a href="#history">Історія</a>
+        <a href="#visit">Як приїхати</a>
+      </nav>
+      <div class="seg" aria-label="Валюта">
+        <button id="btn-uah" class="active" type="button">UAH</button>
+        <button id="btn-usd" type="button">USD</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="hero-card">
+      <video class="hero-media" autoplay muted loop playsinline preload="metadata" poster="media/photo-1.jpg">
+        <source src="media/hero-church.mp4" type="video/mp4" />
+      </video>
+      <div class="hero-scrim"></div>
+      <div class="hero-content">
+        <div class="badge">Іванківська громада · Київська область · вул. Кібенка, 20</div>
+        <h1>Християнська громада у с. Варівськ: проєкти та служіння на 2027 рік</h1>
+        <p>
+          Відновлення Дому молитви після окупації, регулярні богослужіння, підвіз мешканців із сусідніх сіл
+          та підтримка вразливих родин. Усі будівельні й монтажні роботи виконують волонтери безоплатно.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">Переглянути всі 14 проєктів</a>
+          <a class="btn btn-ghost" href="https://docs.google.com/document/d/1uZ7FXz9lUsuyY_Bd_Nnl_yfHwItfQxvoS6lUSErvZbA/edit" target="_blank" rel="noopener">Повний кошторис (Google Docs)</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section id="projects">
+      <div class="sec-head">
+        <h2>Проєкти та бюджет 2027</h2>
+        <div class="sub">Розрахунковий курс: 45 грн / USD</div>
+      </div>
+
+      <div class="kpi-grid" style="margin-bottom:22px;">
+        <div class="kpi">
+          <div class="num" data-uah="236050" data-usd="5246">236 050 грн</div>
+          <div class="lbl">Загальний бюджет запиту на 2027 рік</div>
+        </div>
+        <div class="kpi">
+          <div class="num" data-uah="119650" data-usd="2659">119 650 грн</div>
+          <div class="lbl">Дім молитви (12 позицій)</div>
+        </div>
+        <div class="kpi">
+          <div class="num" data-uah="116400" data-usd="2587">116 400 грн</div>
+          <div class="lbl">Операційні витрати (II півріччя 2027)</div>
+        </div>
+        <div class="kpi">
+          <div class="num">20–30+</div>
+          <div class="lbl">Дорослих на зібраннях (+12 дітей)</div>
+        </div>
+      </div>
+
+      <div class="filters" role="tablist" aria-label="Фільтр проєктів">
+        <button class="chip active" data-filter="all" type="button">Усі проєкти (14)</button>
+        <button class="chip" data-filter="building" type="button">Дім молитви (12)</button>
+        <button class="chip" data-filter="operations" type="button">Операційні витрати (2)</button>
+      </div>
+
+      <div id="projects-grid" class="grid"></div>
+    </section>
+
+    <section id="gallery">
+      <div class="sec-head">
+        <h2>Фото й відео громади</h2>
+        <div class="sub">Натисніть на фото, щоб відкрити у повному розмірі</div>
+      </div>
+
+      <div class="two-col" style="margin-bottom:18px;">
+        <div class="box">
+          <h3>Відео-візитівка Дому молитви</h3>
+          <video class="video-box" controls preload="metadata" poster="media/photo-1.jpg">
+            <source src="media/hero-church.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="box">
+          <h3>Маршрут і розташування</h3>
+          <video class="video-box" controls preload="metadata" poster="media/photo-2.jpg">
+            <source src="media/location-map.mp4" type="video/mp4" />
+          </video>
+        </div>
+      </div>
+
+      <div class="gallery-grid">
+        <figure class="gallery-item" onclick="openLightbox('media/photo-1.jpg', 'Дім молитви — фото 1')">
+          <img src="media/photo-1.jpg" alt="Дім молитви — фото 1" loading="lazy" />
+          <figcaption>Дім молитви · Фото 1</figcaption>
+        </figure>
+        <figure class="gallery-item" onclick="openLightbox('media/photo-2.jpg', 'Дім молитви — фото 2')">
+          <img src="media/photo-2.jpg" alt="Дім молитви — фото 2" loading="lazy" />
+          <figcaption>Дім молитви · Фото 2</figcaption>
+        </figure>
+        <figure class="gallery-item" onclick="openLightbox('media/photo-3.jpg', 'Дім молитви — фото 3')">
+          <img src="media/photo-3.jpg" alt="Дім молитви — фото 3" loading="lazy" />
+          <figcaption>Дім молитви · Фото 3</figcaption>
+        </figure>
+        <figure class="gallery-item" onclick="openLightbox('media/photo-4.jpg', 'Дім молитви — фото 4')">
+          <img src="media/photo-4.jpg" alt="Дім молитви — фото 4" loading="lazy" />
+          <figcaption>Дім молитви · Фото 4</figcaption>
+        </figure>
+        <figure class="gallery-item" onclick="openLightbox('media/photo-5.jpg', 'Дім молитви — фото 5')">
+          <img src="media/photo-5.jpg" alt="Дім молитви — фото 5" loading="lazy" />
+          <figcaption>Дім молитви · Фото 5</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="team">
+      <div class="sec-head">
+        <h2>Команда та служителі</h2>
+        <div class="sub">Служіння з материнської церкви та громади</div>
+      </div>
+      <div id="team-grid" class="team-grid"></div>
+    </section>
+
+    <section id="history">
+      <div class="sec-head">
+        <h2>Історія, молитви та мрія громади</h2>
+      </div>
+      <div class="two-col">
+        <div class="box">
+          <h3>Шлях громади</h3>
+          <ul>
+            <li>Перші зібрання у Варівську почалися у 2005–2007 рр. за участі Димерської церкви, згодом долучилася київська церква «Відродження».</li>
+            <li>Дім молитви на вул. Кібенка, 20 придбано ~10 років тому; після окупації 2022 року служіння відновили у грудні 2022-го.</li>
+            <li>Нині у громаді 8 хрещених членів та 7 покаянних; на зібрання привозять людей із Олізарівки, Рахваловки та Кропивні.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Молитви та головна мрія</h3>
+          <ul>
+            <li>Молимося за захисників, зниклих безвісти та полонених односельців, а також за покаяння і хрещення.</li>
+            <li>Потрібні молоді служителі з материнської церкви та водії на власному авто.</li>
+            <li>Мрія — офіційно зареєструвати помісну євангельську церкву зі своїм постійним служителем.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="visit">
+      <div class="sec-head">
+        <h2>Як приїхати та контакти</h2>
+      </div>
+      <div class="box">
+        <p><strong>Адреса:</strong> с. Варівськ, вул. Кібенка, 20 (Іванківська селищна громада, Київська область).</p>
+        <p><strong>Богослужіння:</strong> щонеділі об 11:00 (живі виїзди команди та онлайн-зустрічі).</p>
+        <p><strong>Підвіз із с. Олізарівка чи с. Кропивня:</strong> Зоя Терентіївна — <a href="tel:+380986450157">098-645-0157</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="lightbox-modal">
+    <div class="modal-head">
+      <div>
+        <div class="tag" id="lb-tag">Перегляд</div>
+        <h3 id="lb-title" style="margin:0"></h3>
+      </div>
+      <button class="close-btn" id="lb-close" type="button" aria-label="Закрити">✕</button>
+    </div>
+    <img id="lb-img" class="modal-img" alt="" />
+  </dialog>
+
+  <footer>
+    Християнська громада у с. Варівськ · Матеріали та кошторис 2027 року · GitHub Pages
+  </footer>
+
+  <script>
+    let currency = "UAH";
+    let activeFilter = "all";
+
+    const PROJECTS = [
+      { id: "01", cat: "building", tag: "Пріоритет 1 · Дім молитви", title: "Заміна аварійного ввідного проводу СІП", desc: "30 м проводу СІП-4 2×16 та лінійна арматура для підключення фахівцями ДТЕК.", uah: 2350, usd: 52, page: "projects/01-sip-cable.html", crop: "media/crops/01-sip-crop.jpg", scheme: "media/schemes/01-sip-scheme.jpg" },
+      { id: "02", cat: "building", tag: "Пріоритет 2 · Дім молитви", title: "Заміна зовнішнього димоходу", desc: "Утеплений нержавіючий димохід («сендвіч», ~4,5–6,2 м) із ревізією та конденсатовідвідником.", uah: 10000, usd: 222, page: "projects/02-chimney.html", crop: "media/crops/02-chimney-crop.jpg", scheme: "media/schemes/02-chimney-scheme.jpg" },
+      { id: "03", cat: "building", tag: "Пріоритет 3 · Дім молитви", title: "Закупівля дров для опалення (4 м³)", desc: "4 складометри колотих дров твердих порід із доставкою для опалення приміщення.", uah: 14000, usd: 311, page: "projects/03-firewood.html", crop: "media/crops/03-firewood-crop.jpg", scheme: "media/schemes/03-firewood-scheme.jpg" },
+      { id: "04", cat: "building", tag: "Пріоритет 4 · Дім молитви", title: "Підшивка звисів даху та водостоки", desc: "ПВХ-софіти (~42 м.п.), водостічна система (24 м ринв, 4 стояки) та 4 лотки відведення води.", uah: 17400, usd: 387, page: "projects/04-soffits-gutters.html", crop: "media/crops/04-soffits-crop.jpg", scheme: "media/schemes/04-soffits-scheme.jpg" },
+      { id: "05", cat: "building", tag: "Пріоритет 5 · Дім молитви", title: "Подовжений металевий навіс над ґанком", desc: "Демонтаж старого козирка та монтаж навісу (~2,2 × 2,2 м) над усіма 4 сходинками.", uah: 7000, usd: 156, page: "projects/05-porch-canopy.html", crop: "media/crops/05-canopy-crop.jpg", scheme: "media/schemes/05-porch-scheme.jpg" },
+      { id: "06", cat: "building", tag: "Пріоритет 6 · Дім молитви", title: "Складна 3-секційна алюмінієва драбина", desc: "Драбина ~8,5–9 м для монтажу софітів і водостоків, обслуговування фронтонів та димоходу.", uah: 10500, usd: 233, page: "projects/06-ladder.html", crop: "media/crops/06-ladder-crop.jpg", scheme: "media/schemes/06-ladder-scheme.jpg" },
+      { id: "07", cat: "building", tag: "Пріоритет 7 · Дім молитви", title: "Зовнішнє оформлення 11 вікон", desc: "Металеві відливи (~14 м.п.) та утеплення й герметизація зовнішніх укосів (~44 м.п.).", uah: 5500, usd: 122, page: "projects/07-windows.html", crop: "media/crops/07-windows-crop.jpg", scheme: "media/schemes/07-windows-scheme.jpg" },
+      { id: "08", cat: "building", tag: "Пріоритет 8 · Дім молитви", title: "Заміна 2 стандартних дверей та гармошки", desc: "2 міжкімнатні дверні блоки та складані двері-гармошка між залою і кухнею.", uah: 12800, usd: 284, page: "projects/08-doors.html", crop: "media/crops/08-doors-crop.jpg", scheme: "media/schemes/08-doors-scheme.jpg" },
+      { id: "09", cat: "building", tag: "Пріоритет 9 · Дім молитви", title: "Утеплений вуличний туалет з обігрівом", desc: "Споруда «спина до спини» на 2 входи з вентиляцією Ø110 мм, світлом та обігрівачем.", uah: 16000, usd: 356, page: "projects/09-restroom.html", crop: "media/crops/09-restroom-crop.jpg", scheme: "media/schemes/09-restroom-scheme.jpg" },
+      { id: "10", cat: "building", tag: "Пріоритет 10 · Дім молитви", title: "Наливний дачний рукомийник «Мойдодир»", desc: "Автономний умивальник із тумбою, мийкою з нержавійки, бачком, дзеркалом та зливом.", uah: 2600, usd: 58, page: "projects/10-washbasin.html", crop: "media/crops/10-washbasin-crop.jpg", scheme: "media/schemes/10-washbasin-scheme.jpg" },
+      { id: "11", cat: "building", tag: "Пріоритет 11 · Дім молитви", title: "Утеплені чохли на 40 стільців", desc: "40 м’яких знімних чохлів із підкладкою на стільці типу ISO для комфорту літніх людей.", uah: 18000, usd: 400, page: "projects/11-chair-covers.html", crop: "media/crops/11-chairs-crop.jpg", scheme: "media/schemes/11-chairs-scheme.jpg" },
+      { id: "12", cat: "building", tag: "Пріоритет 12 · Дім молитви", title: "Внутрішнє фарбування 6 дверей з укосами", desc: "Шліфування, ґрунтування та фарбування акриловою емаллю без запаху на водній основі.", uah: 3500, usd: 78, page: "projects/12-door-painting.html", crop: "media/crops/12-painting-crop.jpg", scheme: "media/schemes/12-painting-scheme.jpg" },
+      { id: "13", cat: "operations", tag: "Операційні · II півріччя 2027", title: "Паливо та транспорт (12 виїздів)", desc: "Поїздки місіонерської команди та підвіз людей із навколишніх сіл (Олізарівка, Кропивня).", uah: 33600, usd: 747, page: "projects/13-fuel-transport.html", crop: "media/crops/13-fuel-crop.jpg", scheme: "media/schemes/13-fuel-scheme.jpg" },
+      { id: "14", cat: "operations", tag: "Операційні · II півріччя 2027", title: "Продуктові набори та заходи", desc: "6 щомісячних роздач наборів (64 800 грн) та 3 великі святкові/євангелізаційні заходи (18 000 грн).", uah: 82800, usd: 1840, page: "projects/14-food-packages.html", crop: "media/crops/14-food-crop.jpg", scheme: "media/schemes/14-food-scheme.jpg" }
+    ];
+
+    const TEAM = [
+      { img: "media/team/01-yurvas.jpg", name: "Юрій Васильович", role: "Пресвітер" },
+      { img: "media/team/02-ganitskiy.jpg", name: "Сергій Ганицький", role: "Проповідник, координатор" },
+      { img: "media/team/03-zoya.jpg", name: "Зоя Терентіївна", role: "Служіння та підвіз" },
+      { img: "media/team/04-adela.jpg", name: "Адела", role: "Команда служіння" },
+      { img: "media/team/05-susl.jpg", name: "Сусл", role: "Команда служіння" },
+      { img: "media/team/06-lana.jpg", name: "Лана", role: "Команда служіння" },
+      { img: "media/team/07-yermakova.jpg", name: "Єрмакова", role: "Команда служіння" }
+    ];
+
+    const fmt = (uah, usd) => currency === "UAH"
+      ? `${Number(uah).toLocaleString("uk-UA")} грн`
+      : `$${Number(usd).toLocaleString("en-US")}`;
+
+    function renderKPIs() {
+      document.querySelectorAll(".kpi .num[data-uah]").forEach(el => {
+        el.textContent = fmt(el.dataset.uah, el.dataset.usd);
+      });
+    }
+
+    function renderProjects() {
+      const grid = document.getElementById("projects-grid");
+      const list = PROJECTS.filter(p => activeFilter === "all" || p.cat === activeFilter);
+      grid.innerHTML = list.map(p => `
+        <article class="card">
+          <img class="card-thumb" src="${p.crop}" alt="${p.title}" loading="lazy" onclick="openScheme('${p.id}')" />
+          <div class="card-body">
+            <div>
+              <span class="tag">${p.tag}</span>
+              <h3>${p.id}. ${p.title}</h3>
+              <p>${p.desc}</p>
+            </div>
+            <div class="card-actions">
+              <span class="price">${fmt(p.uah, p.usd)}</span>
+              <div class="btns-row">
+                <button class="link-btn" type="button" onclick="openScheme('${p.id}')">Схема</button>
+                <a class="link-btn primary" href="${p.page}">Сторінка</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderTeam() {
+      document.getElementById("team-grid").innerHTML = TEAM.map(m => `
+        <div class="team-card">
+          <img src="${m.img}" alt="${m.name}" loading="lazy" />
+          <div class="team-name">${m.name}</div>
+          <div class="team-role">${m.role}</div>
+        </div>
+      `).join("");
+    }
+
+    function openLightbox(src, title, tag = "Фото") {
+      document.getElementById("lb-tag").textContent = tag;
+      document.getElementById("lb-title").textContent = title;
+      const img = document.getElementById("lb-img");
+      img.src = src;
+      img.alt = title;
+      document.getElementById("lightbox-modal").showModal();
+    }
+
+    function openScheme(id) {
+      const p = PROJECTS.find(x => x.id === id);
+      if (!p) return;
+      openLightbox(p.scheme, `${p.id}. ${p.title}`, "Технічна схема");
+    }
+
+    const lbModal = document.getElementById("lightbox-modal");
+    document.getElementById("lb-close").addEventListener("click", () => lbModal.close());
+    lbModal.addEventListener("click", e => { if (e.target === lbModal) lbModal.close(); });
+
+    const btnUah = document.getElementById("btn-uah");
+    const btnUsd = document.getElementById("btn-usd");
+    btnUah.addEventListener("click", () => {
+      currency = "UAH";
+      btnUah.classList.add("active");
+      btnUsd.classList.remove("active");
+      renderKPIs();
+      renderProjects();
+    });
+    btnUsd.addEventListener("click", () => {
+      currency = "USD";
+      btnUsd.classList.add("active");
+      btnUah.classList.remove("active");
+      renderKPIs();
+      renderProjects();
+    });
+
+    document.querySelectorAll(".chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".chip").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        renderProjects();
+      });
+    });
+
+    renderKPIs();
+    renderProjects();
+    renderTeam();
+  </script>
+</body>
+</html>
